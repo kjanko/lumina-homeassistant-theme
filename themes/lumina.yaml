@@ -41,6 +41,15 @@ Lumina:
   lumina-glass-padding: 14px
   lumina-glass-inner-padding: 8px
 
+  # Dialogs (more-info, settings, pickers): the same frosted glass as a panel, tinted navy
+  # so text stays readable over whatever is behind. The page behind is blurred and dimmed.
+  lumina-dialog-background: rgba(22,17,48,0.6)
+  ha-dialog-surface-background: var(--lumina-dialog-background)
+  ha-dialog-surface-backdrop-filter: var(--lumina-glass-blur)
+  ha-dialog-border-radius: var(--lumina-glass-radius)
+  dialog-box-shadow: 0 18px 60px rgba(0,0,0,0.55), inset 0 0 0 1px rgba(255,255,255,0.08), inset 1px 1px 0 0 rgba(255,255,255,0.14)
+  ha-dialog-scrim-backdrop-filter: blur(3px) brightness(0.7)
+
   # Palette: r,g,b triplets, used as rgba(var(--lumina-green), 0.3) or as a --glow value
   lumina-amber: 255,180,50
   lumina-green: 80,200,140
