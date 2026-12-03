@@ -32,6 +32,11 @@ Lumina:
   lumina-slider-fill: rgba(0,0,0,0.20)
   lumina-transition: all 0.35s ease
   lumina-disabled-opacity: 0.35
+  # Hover on tappable button-card tiles (mouse devices): the glass edge lights up and the tile lifts
+  lumina-hover-edge: inset 0 0 0 1px rgba(255,255,255,0.30), inset 1px 1px 0 0 rgba(255,255,255,0.55)
+  lumina-hover-lift: translateY(-2px) scale(1.02)
+  lumina-hover-shadow: 0 12px 26px rgba(0,0,0,0.42)
+  lumina-press-scale: scale(0.975)
 
   # Glass panels: a stack-in-card with card_mod class "glass" (or "glass-inner" inside one)
   lumina-glass-background: rgba(255,255,255,0.04)
@@ -415,6 +420,32 @@ Lumina:
       filter: grayscale(1) !important;
       pointer-events: none !important;
       transition: opacity 0.35s ease, filter 0.35s ease !important;
+    }
+
+    /* Hover and press on tappable tiles (button-card). Replaces Home Assistant's grey wash:
+       the glass edge lights up and the tile lifts; pressing dips it. A tile is tappable when
+       its ripple is not disabled, so layout-only cards stay still. The edge is drawn on the
+       ripple element, which sits above the tile's content, so artwork tiles get it too.
+       A tile does not react while a button inside it is hovered. */
+    @media (hover: hover) {
+      ha-card > ha-ripple {
+        --ha-ripple-hover-opacity: 0;
+        border-radius: inherit;
+        transition: box-shadow 0.22s ease;
+      }
+      ha-card:hover:not(:has(button-card:hover)) > ha-ripple:not([disabled]) {
+        box-shadow: var(--lumina-hover-edge);
+      }
+      ha-card:has(> ha-ripple:not([disabled])):hover:not(:has(button-card:hover)) {
+        transform: var(--lumina-hover-lift);
+      }
+      /* Tiles that set their shadow as --t-sh keep it and gain a deeper drop shadow */
+      :host ha-card#card.button-card-main[style][style][style][style*="--t-sh"]:has(> ha-ripple:not([disabled])):hover:not(:has(button-card:hover)) {
+        box-shadow: var(--lumina-hover-shadow), var(--t-sh) !important;
+      }
+    }
+    ha-card:has(> ha-ripple:not([disabled])):active:not(:has(button-card:active)) {
+      transform: var(--lumina-press-scale);
     }
 
     /* Glass panels. card-mod puts a card_mod class on the card element itself, not on its

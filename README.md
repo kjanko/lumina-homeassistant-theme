@@ -197,6 +197,10 @@ styles: |
   })()}
 ```
 
+### Hover
+
+With a mouse, a tappable [button-card](https://github.com/custom-cards/button-card) tile no longer gets Home Assistant's grey wash. Its glass edge lights up and the tile lifts a little; pressing dips it. Cards without a tap action stay still, and a tile does not react while you hover a button inside it. Nothing to set up. To tune it, override `lumina-hover-edge`, `lumina-hover-lift`, `lumina-hover-shadow` or `lumina-press-scale`.
+
 ### Palette
 
 Each colour is an `r,g,b` triplet, so it works as a `--glow` value and in `rgba(var(--lumina-green), 0.3)`.
