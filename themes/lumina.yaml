@@ -448,7 +448,7 @@ Lumina:
       /* Tiles that set their own transition, even with !important, still animate the lift
          in and out: the repeated [style] outweighs their selector */
       :host ha-card#card.button-card-main[style][style][style][style][style][style][style*="--t-sh"] {
-        transition: all 0.3s ease, transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1), outline-color 0.22s ease !important;
+        transition: all 0.3s ease !important;
       }
       ha-card[style*="--t-sh"]:hover,
       ha-card:not([style*="--t-sh"]):has(> ha-ripple:not([disabled])):hover:not(:has(button-card:hover)) {
